@@ -153,3 +153,13 @@ takumi pdf poster.html -o poster.pdf --background "#fafafa"
 ```
 
 The document's own backgrounds draw over it.
+
+## Render past a character no font draws
+
+A PDF render fails on a character no font draws, and the error names it. When the text comes from users, `--uncovered-text placeholder` draws the font's placeholder glyph in its place, most often an empty box:
+
+```sh
+takumi pdf comment.html -o comment.pdf --uncovered-text placeholder
+```
+
+`--uncovered-text blank` leaves the character's space empty. Neither prints a warning. See [Uncovered text](/docs/pdf/assets#uncovered-text).

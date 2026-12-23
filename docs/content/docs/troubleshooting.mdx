@@ -198,7 +198,7 @@ const pdf = await render(document, {
 
 A `unicodeRange` subset can claim a character it has no glyph for. A font draws only the characters in both its `unicodeRange` and its own character map, the [effective character map](https://drafts.csswg.org/css-fonts-4/#effective-character-map) of CSS Fonts 4, so the render moves such a character on to the next family in the stack. This error means no family drew it.
 
-The PDF renderer stops on uncovered characters, because they would be missing from both the page and its text layer. To draw them as blanks or as the font's placeholder glyph instead, set [`uncoveredText`](/docs/pdf/assets).
+The PDF renderer stops on uncovered characters, because they would be missing from both the page and its text layer. To draw them as blanks or as the font's placeholder glyph instead, set [`uncoveredText`](/docs/pdf/assets), or pass `--uncovered-text` to `takumi pdf`.
 
 ### A PDF cannot draw filter: blur(2px)
 
